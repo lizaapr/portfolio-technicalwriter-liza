@@ -65,6 +65,11 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .db table{width:100%;border-collapse:collapse;font-size:15px;display:block;overflow-x:auto}
 .db th,.db td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(128,128,128,.3);vertical-align:top}
 .db th{font-weight:700}
+.db h3:not(:first-child){margin-top:40px;padding-top:26px;border-top:1px solid rgba(128,128,128,.3)}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:16px 0 4px}
+.glance div{border:1px solid rgba(128,128,128,.3);border-radius:12px;padding:12px 14px;background:var(--card)}
+.glance b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:4px}
+.glance span{display:block;font-size:15px;line-height:1.45}
 .exp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 40px;align-items:center}
 .exp ul{grid-column:1/3;list-style:none;margin:0;padding:0}
 .exp li{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:16px 0}
@@ -74,9 +79,6 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .btn{background:var(--pill);color:var(--pillt);padding:14px 22px;border-radius:12px;text-decoration:none;font-weight:500}
 .btn:hover{opacity:.85}
-.cvp{padding:16px;display:grid;gap:12px;justify-items:center}
-.cvp canvas{width:100%;height:auto;border:1px solid rgba(128,128,128,.3);background:#fff}
-.cvp p{color:var(--mute)}
 .articles{margin-top:56px}
 .articles h2.script{font-size:clamp(40px,5vw,64px);margin-bottom:20px}
 .art{display:grid;grid-template-columns:1fr auto;gap:16px 32px;align-items:center;padding:24px 0;border-top:1px solid rgba(128,128,128,.3);text-decoration:none}
@@ -95,9 +97,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </head>
 <body>
 <div id="dot"></div>
-<dialog id="doc" aria-label="Sample document"><div class="dh"><span>Sample document. Illustrative content, not from a real system.</span><button type="button">Close</button></div><div class="db"></div></dialog>
-<dialog id="cv" aria-label="Curriculum vitae"><div class="dh"><span>Liza Apriliyani, CV</span><button type="button">Close</button></div><div class="cvp" id="cvp"></div></dialog>
-
+<dialog id="doc" aria-label="Sample document"><div class="dh"><span>Sample document. Content is generalized.</span><button type="button">Close</button></div><div class="db"></div></dialog>
 <header>
 <a class="name" href="#top">Liza Apriliyani</a>
 <nav aria-label="Main"><a href="#work">work</a><a href="#qa">qa &amp; compliance</a><a href="#about">about</a><a href="#contact">contact</a></nav>
@@ -108,7 +108,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <div>
 <h1 class="script">hi! i’m Liza</h1>
 <p>I’m a <b>technical writer</b> who turns complex systems, APIs and audit requirements into documentation people can actually use, with 5 years in fintech and investment.</p>
-<div class="btns"><a class="btn" href="https://drive.google.com/file/d/1HML8AQ01Xh1YzIlzviHFdrS53FwSvoaF/view?usp=sharing" target="_blank" rel="noopener">View CV</a><a class="btn alt" href="https://drive.google.com/uc?export=download&amp;id=1HML8AQ01Xh1YzIlzviHFdrS53FwSvoaF" target="_blank" rel="noopener">Download CV</a></div>
+<div class="btns"><a class="btn" id="cvview" href="https://drive.google.com/file/d/1HML8AQ01Xh1YzIlzviHFdrS53FwSvoaF/view?usp=sharing" target="_blank" rel="noopener">View CV</a><a class="btn alt" id="cvdl" href="https://drive.google.com/uc?export=download&amp;id=1HML8AQ01Xh1YzIlzviHFdrS53FwSvoaF" target="_blank" rel="noopener">Download CV</a></div>
 </div>
 <svg class="doodle" viewBox="0 0 200 220" aria-hidden="true"><path d="M60 30c18-22 70-18 84 8 20-6 38 14 30 34 14 16 4 40-14 44 4 24-16 46-42 40-12 14-44 12-52-8-22 0-34-26-18-42-10-20 2-40 22-42-2-14 2-26 10-34z"/><path d="M78 98q8 8 16 0M118 98q8 8 16 0"/><circle cx="106" cy="112" r="2"/><path d="M60 150l-24 20M150 148l22 18"/></svg>
 </section>
@@ -122,23 +122,39 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   "currency": "IDR"
 }
 → 201 Created</div><h3>API Docs</h3><p>Endpoint references and integration guides for partner developers at Qoin.</p><span class="pill">API Documentation</span></article>
-<article class="card" data-doc="iso" tabindex="0" role="button"><div class="pv" style="background:var(--p3)">ISO/IEC 27001
-☑ Risk mitigation plan
-☑ Security incident report
-☑ Audit evidence
-☐ Internal review</div><h3>ISO 27001 compliance docs</h3><p>Risk plans, incident reports and audit evidence that supported Bareksa’s certification.</p><span class="pill">Compliance / Audit</span></article>
-<article class="card" data-doc="sys" tabindex="0" role="button"><div class="pv" style="background:var(--p2)">Service A ─▶ Gateway
-Gateway ─▶ Service B
-Service B ─▶ DB
-SOP: step 1 → 2 → 3</div><h3>Architecture, database &amp; SOP</h3><p>Services, system diagrams, database docs and SOP workflows, written from the ground up.</p><span class="pill">System Documentation</span></article>
-<article class="card" data-doc="man" tabindex="0" role="button"><div class="pv" style="background:var(--p4)">User Manual
-1. Open the dashboard
-2. Select a shipment
-UAT-014  Pass</div><h3>User manuals &amp; UAT</h3><p>User manuals, UAT documents and PRDs for logistics platform features at SiCepat.</p><span class="pill">User Docs / PRD</span></article>
+<article class="card" data-doc="iso" tabindex="0" role="button"><div class="pv" style="background:var(--p3)">Change log
+CM-001  Application  Normal
+CM-002  Application  Emergency
+CM-003  Document     Routine
+Status: Done</div><h3>Change management log</h3><p>A controlled log of application, infrastructure and document changes, with type, priority and status.</p><span class="pill">Change Management</span></article>
+<article class="card" data-doc="sys" tabindex="0" role="button"><div class="pv" style="background:var(--p2)">Feed ─▶ Ingest ─▶ Redis
+Redis ─▶ Bridge ─▶ Kafka
+Kafka ─▶ Consumers ─▶ Redis
+Redis ─▶ Socket service ─▶ Client</div><h3>Architecture</h3><p>Real-time stock trading architecture: data flow, tech stack and screen-to-service mapping.</p><span class="pill">System Documentation</span></article>
+<article class="card" data-doc="sop" tabindex="0" role="button"><div class="pv" style="background:var(--p3)">SOP: manual database change
+1. Raise a change request
+2. Get approval
+3. Back up, then execute
+4. Verify and log</div><h3>SOP &amp; change control</h3><p>A controlled procedure for manual changes to production data, with roles, approvals and rollback.</p><span class="pill">SOP / Process</span></article>
+<article class="card" data-doc="man" tabindex="0" role="button"><div class="pv" style="background:var(--p4)">Admin web guide
+1. Create an issuer
+2. Create a voucher
+3. Create an aid program
+4. Redeem a voucher</div><h3>User manual</h3><p>Step-by-step admin guide for vouchers, aid programs and subsidy cards.</p><span class="pill">User Manual</span></article>
+<article class="card" data-doc="uat" tabindex="0" role="button"><div class="pv" style="background:var(--p1)">UAT-01  Rewards menu
+1. Tap the rewards icon
+2. Open the financing card
+Result: PASS / FAIL
+Notes: ______</div><h3>UAT documents</h3><p>User acceptance test plans with step-by-step test cases, pass and fail criteria, and sign-off.</p><span class="pill">UAT</span></article>
 <article class="card" data-doc="spec" tabindex="0" role="button"><div class="pv" style="background:var(--p1)">BRD → FSD → TSD
 Use case · Sequence
 Class diagram (UML)
 Test scenarios</div><h3>BRD, FSD &amp; TSD</h3><p>Business requirements translated into specs and UML diagrams for the dev team.</p><span class="pill">Specifications</span></article>
+<article class="card" data-doc="tsd" tabindex="0" role="button"><div class="pv" style="background:var(--p2)">TSD v0.3
+1. Overview
+2. Encryption flow
+3. Data model
+4. Endpoints and errors</div><h3>Technical specification</h3><p>A TSD for a partner integration API: encryption flow, data model, endpoints and error handling.</p><span class="pill">TSD</span></article>
 </div>
 <div class="articles" id="articles">
 <h2 class="script">public articles</h2>
@@ -220,15 +236,370 @@ Content-Type: application/json</pre><h4>Request body</h4><table><tr><th>Field</t
   "payment_id": "pay_8f3k2",
   "status": "PENDING",
   "payment_url": "https://pay.example.com/pay_8f3k2"
-}</pre><h4>Errors</h4><table><tr><th>Code</th><th>Error</th><th>What to do</th></tr><tr><td>400</td><td>invalid_request</td><td>Check required fields and the amount format.</td></tr><tr><td>401</td><td>unauthorized</td><td>Refresh the access token and retry.</td></tr><tr><td>409</td><td>duplicate_order</td><td>The order_id already exists. Use a new one.</td></tr></table>`,
-iso:`<h3>Risk mitigation plan</h3><p>Excerpt from a risk register, mapped to ISO/IEC 27001 controls.</p><table><tr><th>ID</th><th>Risk</th><th>Impact</th><th>Control</th><th>Owner</th><th>Status</th></tr><tr><td>R-01</td><td>Unauthorized access to production database</td><td>High</td><td>Role-based access, quarterly access review</td><td>Engineering</td><td>Mitigated</td></tr><tr><td>R-02</td><td>Loss of backup data</td><td>High</td><td>Daily backup, monthly restore test</td><td>Infrastructure</td><td>In progress</td></tr><tr><td>R-03</td><td>Outdated documentation during audit</td><td>Medium</td><td>Document owner and review date on every SOP</td><td>Documentation</td><td>Mitigated</td></tr></table><h4>Security incident report: required fields</h4><ul><li>Incident ID, date and time detected</li><li>Reporter and affected system</li><li>Description and severity level</li><li>Immediate action taken</li><li>Root cause and corrective action</li><li>Evidence attached and sign-off</li></ul><h4>Audit evidence checklist</h4><ul><li>Policy and SOP versions with approval dates</li><li>Access review records</li><li>Incident reports and follow-up</li></ul>`,
-sys:`<h3>Service overview and SOP</h3><h4>Architecture</h4><pre>Client ──▶ API Gateway ──▶ Order Service ──▶ Database
-                  │
-                  └──▶ Auth Service</pre><p>The gateway validates every request with the Auth Service before it reaches a business service.</p><h4>Database: orders</h4><table><tr><th>Column</th><th>Type</th><th>Notes</th></tr><tr><td>id</td><td>uuid</td><td>Primary key</td></tr><tr><td>status</td><td>varchar</td><td>PENDING, PAID, FAILED</td></tr><tr><td>created_at</td><td>timestamp</td><td>UTC</td></tr></table><h4>SOP: restart a failed service</h4><ol><li>Check the service health page and confirm the failure.</li><li>Notify the on-call channel with the service name.</li><li>Restart the service and wait for the health check to pass.</li><li>Record the time, cause and action in the incident log.</li></ol>`,
-man:`<h3>Track a shipment</h3><p>Use this page to see where a shipment is and what happens next.</p><ol><li>Open <b>Shipments</b> from the left menu.</li><li>Type the tracking number in the search box and press Enter.</li><li>Select the shipment to open its status timeline.</li><li>To report a problem, select <b>Report issue</b> and choose a reason.</li></ol><h4>UAT scenarios</h4><table><tr><th>ID</th><th>Scenario</th><th>Expected result</th><th>Result</th></tr><tr><td>UAT-01</td><td>Search with a valid tracking number</td><td>Shipment details appear</td><td>Pass</td></tr><tr><td>UAT-02</td><td>Search with an unknown number</td><td>“Shipment not found” message</td><td>Pass</td></tr><tr><td>UAT-03</td><td>Report an issue without a reason</td><td>Form blocks submission</td><td>Fail, fix in progress</td></tr></table>`,
+}</pre><h4>Errors</h4><table><tr><th>Code</th><th>Error</th><th>What to do</th></tr><tr><td>400</td><td>invalid_request</td><td>Check required fields and the amount format.</td></tr><tr><td>401</td><td>unauthorized</td><td>Refresh the access token and retry.</td></tr><tr><td>409</td><td>duplicate_order</td><td>The order_id already exists. Use a new one.</td></tr></table>
+<h3>Product data API</h3>
+<p>Reference for a service that serves investment product data to several channels, so product data is managed in one place and stays in sync. Credentials, hosts, links and sample data are generalized.</p>
+<div class="glance"><div><b>Deliverable</b><span>API reference for a product data service</span></div><div><b>Covers</b><span>Access model, endpoints, response schema</span></div><div><b>Format</b><span>JSON over HTTP, GET requests</span></div></div>
+<h4>Access</h4>
+<table><tr><th>Caller</th><th>How it authenticates</th></tr>
+<tr><td>Logged-in user</td><td>Calls the internal API first to get a token, then sends it with each request</td></tr>
+<tr><td>Guest</td><td>Sends an API key only</td></tr></table>
+<h4>Endpoints</h4>
+<table><tr><th>Method</th><th>Purpose</th></tr>
+<tr><td>GET</td><td>Retrieve all products, with no arguments</td></tr>
+<tr><td>GET</td><td>Search by product type</td></tr>
+<tr><td>GET</td><td>Search by channel and multiple types</td></tr>
+<tr><td>GET</td><td>Search products with filters</td></tr>
+<tr><td>GET</td><td>Filter by minimum investment range</td></tr>
+<tr><td>GET</td><td>Toggle sharia-compliant products</td></tr>
+<tr><td>GET</td><td>Sort by return period</td></tr>
+<tr><td>GET</td><td>Sort by ascending risk barometer</td></tr>
+<tr><td>GET</td><td>Sort by name</td></tr>
+<tr><td>GET</td><td>Retrieve an investment manager by ID</td></tr>
+<tr><td>GET</td><td>Find suspended products</td></tr></table>
+<h4>Response envelope</h4>
+<table><tr><th>Field</th><th>Description</th></tr>
+<tr><td>code</td><td>Result code. 2200 means success</td></tr>
+<tr><td>message</td><td>Short status text, such as Success</td></tr>
+<tr><td>error</td><td>Error detail. Empty when the request succeeds</td></tr>
+<tr><td>data</td><td>List of products. Each item has name, code, category and a details object</td></tr></table>
+<h4>Product details</h4>
+<table><tr><th>Group</th><th>Fields</th></tr>
+<tr><td>Identity</td><td>id, product codes, currency, type, category, inception date</td></tr>
+<tr><td>Manager and custody</td><td>Manager ID, name and logo. Custody bank</td></tr>
+<tr><td>Performance</td><td>Returns from one day to five years, year to date, return since inception, one-year risk, rating</td></tr>
+<tr><td>Price</td><td>NAV, NAV date, previous NAV, NAV gain flag</td></tr>
+<tr><td>Assets</td><td>Assets under management in IDR and USD, total units</td></tr>
+<tr><td>Fees and limits</td><td>Minimum subscription, redemption, top-up and balance. Subscription, redemption, switching and management fees</td></tr>
+<tr><td>Allocation</td><td>Split across money market, bond, equity and other. Top holdings</td></tr>
+<tr><td>Redemption</td><td>Settlement days and fee notes per bank</td></tr>
+<tr><td>Status</td><td>Active, buyable and redeemable flags. Message and file when a product is suspended</td></tr>
+<tr><td>Documents</td><td>Prospectus and factsheet links</td></tr></table>
+<h4>Example response</h4>
+<pre>{
+  "code": 2200,
+  "message": "Success",
+  "error": "",
+  "data": [{
+    "name": "Sample Equity Fund",
+    "code": "FUND-001",
+    "category": "mf",
+    "details": {
+      "id": 1,
+      "type": "Equity",
+      "category": "Sharia",
+      "currency": "IDR",
+      "inception_date": "2015-01-01",
+      "return_one_month": 1.25,
+      "return_one_year": 8.4,
+      "nav": 1250.4,
+      "nav_date": "2026-01-15",
+      "min_subs": 100000,
+      "subs_fee": 1,
+      "status": 1,
+      "is_buyable": 1,
+      "is_redeemable": 1,
+      "suspended_message": null
+    }
+  }]
+}</pre>`,
+iso:`<h3>Change management log</h3>
+<p>Format and sample entries from a change management log. Names, systems, ticket numbers and technical details are replaced with generic examples.</p>
+<div class="glance"><div><b>Deliverable</b><span>Change management log</span></div><div><b>Covers</b><span>Application, infrastructure and document changes</span></div><div><b>Tracks</b><span>Type, priority, status and sign-off</span></div></div>
+<h4>Log fields</h4>
+<table><tr><th>Field</th><th>Purpose</th></tr>
+<tr><td>Reference</td><td>Unique change number</td></tr>
+<tr><td>Initiator</td><td>Who requests the change, and their department</td></tr>
+<tr><td>Request date</td><td>When the change was submitted</td></tr>
+<tr><td>Category</td><td>Application, Infrastructure or Document</td></tr>
+<tr><td>Reason</td><td>Why the change is needed and what it does</td></tr>
+<tr><td>Type</td><td>Routine, Normal or Emergency</td></tr>
+<tr><td>Priority</td><td>Critical, High, Medium or Low</td></tr>
+<tr><td>Execution date</td><td>When the change was carried out</td></tr>
+<tr><td>Status</td><td>Progress of the change, such as done</td></tr></table>
+<h4>Example entries</h4>
+<table><tr><th>Ref</th><th>Category</th><th>Reason</th><th>Type</th><th>Priority</th><th>Status</th></tr>
+<tr><td>CM-001</td><td>Application</td><td>Records created at product activation had no currency value, so data was incomplete. A default value is now set.</td><td>Normal</td><td>High</td><td>Done</td></tr>
+<tr><td>CM-002</td><td>Application</td><td>Payment proof upload failed for some new customers because an empty date field could not be decoded. The decoder now accepts empty values.</td><td>Normal</td><td>High</td><td>Done</td></tr>
+<tr><td>CM-003</td><td>Application</td><td>Several web apps run on a runtime version that no longer receives security fixes. They move to a supported version.</td><td>Normal</td><td>High</td><td>Done</td></tr>
+<tr><td>CM-004</td><td>Application</td><td>A scheduled job reconciles orders twice a day. A one-time run corrects data that had drifted.</td><td>Normal</td><td>High</td><td>Done</td></tr>
+<tr><td>CM-005</td><td>Application</td><td>SEO fixes on product pages: titles, heading order and structured data.</td><td>Normal</td><td>Low</td><td>Done</td></tr>
+<tr><td>CM-006</td><td>Application</td><td>Automatic retries are disabled in an HTTP client to prevent duplicate write operations.</td><td>Emergency</td><td>Low</td><td>Done</td></tr>
+<tr><td>CM-007</td><td>Application</td><td>A legacy page the app no longer uses is turned off to remove its security exposure.</td><td>Normal</td><td>High</td><td>Done</td></tr>
+<tr><td>CM-008</td><td>Application</td><td>Feature flags let API endpoints be switched on or off without a deployment. Endpoints stay on unless a flag is set to off.</td><td>Emergency</td><td>Low</td><td>Done</td></tr></table>
+<h4>Document control</h4>
+<ul><li>Document reference number and revision on every log</li><li>Controlled and uncontrolled copy marker</li><li>Prepared and signed off by the change manager</li></ul>`,
+sys:`<h3>Stock trading platform: real-time architecture</h3>
+<p>Architecture document, version 0.0, for a stock trading feature inside a mobile investment app. Service names, partners and screens are generalized.</p>
+<div class="glance"><div><b>Deliverable</b><span>Architecture document, v0.0</span></div><div><b>Sections</b><span>Introduction, terminology, flow architecture, UI</span></div><div><b>Includes</b><span>Flow diagram, step-by-step notes, glossary, annotated screens</span></div></div>
+<h4>1. Introduction</h4>
+<p>Stocks represent ownership in a company. A user who buys a share owns part of that company, including its assets and profit.</p>
+<p><b>Tech stack</b></p>
+<ul><li>Go 1.18 for the data and HTTP services</li><li>Redis</li><li>Kafka 2.5</li><li>MongoDB 5.0.19</li><li>Node.js 18 for the real-time socket service</li></ul>
+<p><b>Consumers</b>: five consumers, each saving to its own MongoDB collection.</p>
+<ul><li>Market quote</li><li>Market running trade</li><li>Market trade book</li><li>Market order book</li><li>Market index</li></ul>
+<h4>2. Terminology and definition</h4>
+<table><tr><th>Term</th><th>Definition</th></tr>
+<tr><td>API</td><td>Application Programming Interface. It connects a server with an application.</td></tr>
+<tr><td>MongoDB</td><td>A NoSQL database.</td></tr>
+<tr><td>JSON</td><td>A format derived from JavaScript, used to transfer and store data.</td></tr></table>
+<h4>3. Flow architecture</h4>
+<pre>Live data
+Exchange feed ─▶ Ingest ─▶ Redis pub/sub ─▶ Bridge ─▶ Kafka ─▶ Consumers
+                                                      └─▶ MongoDB
+Consumers ─▶ Redis pub/sub ─▶ Realtime socket service ─▶ Client
+
+Orders and user actions
+Client ◀─▶ HTTP service ─▶ Exchange gateway (buy / sell)</pre>
+<table><tr><th>Step</th><th>What happens</th></tr>
+<tr><td>1. Ingest</td><td>The exchange feed sends real-time data as text. The ingest service converts it to JSON and publishes it to Redis pub/sub.</td></tr>
+<tr><td>2. Bridge</td><td>Acts as the intermediary between Redis pub/sub and Kafka. Data passes through it before it is saved to Kafka.</td></tr>
+<tr><td>3. Kafka</td><td>Passes the data on to the consumers. The data is also stored in MongoDB.</td></tr>
+<tr><td>4. Consumers</td><td>Work as data aggregators. They add extra data for internal needs, then publish the result to Redis pub/sub.</td></tr>
+<tr><td>5. Realtime socket service</td><td>Receives the data from Redis pub/sub. It is a socket cluster service that processes real-time data.</td></tr>
+<tr><td>6. Client delivery</td><td>The socket service sends the data to clients, and clients send data back, all as JSON.</td></tr>
+<tr><td>7. HTTP service</td><td>A two-way request and response service. It handles transactions and trading over HTTP and sends the result to the exchange gateway as JSON.</td></tr></table>
+<p><b>Services in the stock feature</b>: ingest, bridge, consumers, cron jobs for housekeeping, and the two-way HTTP service.</p>
+<h4>4. UI</h4>
+<table><tr><th>Screen</th><th>Description</th></tr>
+<tr><td>Stocks home</td><td>Main stocks page. Values that keep changing, such as return and product values, come from the socket service in real time.</td></tr>
+<tr><td>Add to watchlist</td><td>The user adds a stock to a watchlist. The HTTP service receives the request, responds and adds the product to the list.</td></tr>
+<tr><td>Watchlist</td><td>A product the user added appears in the watchlist page.</td></tr>
+<tr><td>Withdrawal</td><td>The user enters an amount and taps Next. This section is provided by the HTTP service.</td></tr></table>`,
+sop:`<h3>SOP: Controlling manual database intervention</h3>
+<p>Summary of a procedure I documented to control changes to production data. Names, systems and internal details are left out.</p>
+<div class="glance"><div><b>Deliverable</b><span>SOP and change request form</span></div><div><b>Covers</b><span>Intervention types, roles, approvals, rollback</span></div><div><b>Principle</b><span>No change without approval, a backup and a log</span></div></div>
+<h4>Purpose and scope</h4>
+<ul><li>Every manual change to production data is controlled, approved and documented.</li><li>An audit trail exists for compliance and incident investigation.</li><li>Covers update, insert, delete and correction of data on all production databases, relational and non-relational.</li></ul>
+<h4>Two intervention categories</h4>
+<table><tr><th></th><th>BAU (routine)</th><th>Non-BAU (critical)</th></tr>
+<tr><td>Flow</td><td>Already reviewed and approved before</td><td>New, or never reviewed</td></tr>
+<tr><td>Risk</td><td>Low, no critical data affected</td><td>High, or touches customer or financial data</td></tr>
+<tr><td>Process</td><td>Asynchronous, approval in the ticket</td><td>Synchronous, real-time meeting required</td></tr>
+<tr><td>Approval</td><td>CPO/CTO</td><td>CPO/CTO, plus a Director for financial data</td></tr></table>
+<p>When unsure, the change is treated as Non-BAU.</p>
+<h4>Roles</h4>
+<table><tr><th>Role</th><th>Responsibility</th></tr>
+<tr><td>Product Manager</td><td>Raises the need, explains urgency and impact, verifies the business result</td></tr>
+<tr><td>Engineering Lead</td><td>Reviews technically, assesses risk, recommends the category</td></tr>
+<tr><td>CPO / CTO</td><td>Final approval for every change</td></tr>
+<tr><td>Director</td><td>Required approval for changes to customer balances, assets or transactions</td></tr>
+<tr><td>DBA</td><td>Only role allowed to execute. Prepares backup and rollback, keeps the log</td></tr>
+<tr><td>Compliance</td><td>Checks alignment with the SOP and ISO 27001, keeps audit documentation</td></tr></table>
+<h4>Change request: required content</h4>
+<ul><li>Change type and date</li><li>Description and scope</li><li>Impact and risk analysis</li><li>Implementation plan</li><li>Rollback plan</li><li>Schedule and responsible parties</li><li>Business justification and urgency</li></ul>
+<h4>Rollback procedure</h4>
+<ol><li>DBA prepares a valid backup before any execution. No backup, no execution.</li><li>DevOps monitors logs, sets the severity and reports the failure.</li><li>DevOps and Engineer restore code, configuration or data to the baseline.</li><li>QA or Engineer verifies normal function and records it in the change request.</li><li>Every rollback is reported to the CPO/CTO.</li></ol>
+<h4>Key controls</h4>
+<ul><li>No change without a valid change request and written approval.</li><li>Only the DBA touches the production database.</li><li>Every step is recorded in the ticket as audit evidence.</li></ul>`,
+man:`<h3>Admin web guide: aid vouchers and subsidy cards</h3>
+<p>User manual for administrators of a web admin used to run aid distribution programs. Organization names, recipients' personal data, links and screenshots are removed.</p>
+<div class="glance"><div><b>Deliverable</b><span>Admin web user manual</span></div><div><b>Covers</b><span>Sign in, vouchers, aid programs, subsidy cards</span></div><div><b>Format</b><span>Numbered steps and field tables, with 29 annotated screenshots in the original</span></div></div>
+<h4>What this guide covers</h4>
+<ul><li>Signing in to the admin web</li><li>Creating issuers and vouchers</li><li>Creating aid programs and recipient lists</li><li>Creating subsidy cards and subsidy card programs</li></ul>
+<h4>Terms</h4>
+<table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>URL</td><td>Uniform Resource Locator</td></tr>
+<tr><td>CSV</td><td>Comma Separated Value</td></tr>
+<tr><td>PDF</td><td>Portable Document Format</td></tr>
+<tr><td>PPOB</td><td>Payment Point Online Banking</td></tr></table>
+<h4>1. Sign in</h4>
+<ol><li>Open a browser and enter the admin web address.</li><li>On the login page, enter your email and password. The system validates them.</li><li>If validation fails, enter valid details again, or use <b>Forgot password</b>.</li></ol>
+<h4>2. Create an issuer and a voucher</h4>
+<ol><li>Open <b>Master Aid</b> and select <b>Issuer</b>.</li><li>Select <b>+ Add</b>, then enter the issuer name, issuer code and status (active by default). Select <b>Save</b>.</li><li>Open the voucher list under <b>Master Aid</b> and select <b>+ Add</b>.</li><li>Fill in the voucher details below, then select <b>Save</b>.</li><li>The voucher appears in the voucher table. Select its view icon to open the details.</li></ol>
+<table><tr><th>Field</th><th>Example</th></tr>
+<tr><td>Issuer and issuer code</td><td>Filled in automatically from the issuer</td></tr>
+<tr><td>Voucher name</td><td>Monthly aid voucher</td></tr>
+<tr><td>Voucher type</td><td>Fixed value</td></tr>
+<tr><td>Description</td><td>Subsidized groceries for eligible households</td></tr>
+<tr><td>Terms and conditions</td><td>Eligibility rules</td></tr>
+<tr><td>Status</td><td>Published</td></tr>
+<tr><td>Voucher period</td><td>Start and end date</td></tr>
+<tr><td>Prefix code</td><td>5 characters by default</td></tr>
+<tr><td>Start number and end number</td><td>0 and 99</td></tr>
+<tr><td>Face value</td><td>500,000</td></tr>
+<tr><td>Budget</td><td>50,000,000</td></tr>
+<tr><td>Distribution quantity</td><td>100</td></tr>
+<tr><td>Voucher image</td><td>Uploaded file</td></tr></table>
+<p>The detail page repeats these fields and adds the number of vouchers distributed and issued, the digital signature and the RSA public key.</p>
+<h4>3. Create an aid program and recipients</h4>
+<ol><li>Open <b>CSR Aid</b> and select the voucher aid program submenu.</li><li>Select <b>+ Add</b>.</li><li>Fill in the program details: program name and period, organizer code and name, ID type (none by default), family card validation (no by default), program status (active by default), the recipient list as an Excel file, then the voucher prefix, name, period and status.</li><li>The new program appears in the program table.</li><li>Open the program to see its details and its recipient list. The list shows name, ID number, phone, email and status.</li><li>Select <b>Detail</b> on a recipient to see registration and verification dates, organizer, program, period and voucher status.</li></ol>
+<table><tr><th>Voucher status</th><th>Meaning</th></tr>
+<tr><td>Not active</td><td>The voucher exists but cannot be used yet</td></tr>
+<tr><td>Active</td><td>The voucher can be redeemed</td></tr>
+<tr><td>Redeemed</td><td>The voucher was used and cannot be used again</td></tr></table>
+<p><b>Redeeming a voucher.</b> Select the voucher status to open the voucher detail. Then either select <b>Redeem voucher</b>, or show the QR code so an officer can scan it in the officer app. After a successful redemption the status changes to Redeemed.</p>
+<h4>4. Create a subsidy card</h4>
+<ol><li>Open the <b>Master Aid</b> menu and select <b>+ Add</b> to add a subsidy card.</li><li>Fill in the details below, then select <b>Save</b>.</li><li>The card appears in the subsidy card table. Select <b>Detail</b> to open it.</li></ol>
+<table><tr><th>Field</th><th>Example</th></tr>
+<tr><td>Issuer and issuer code</td><td>Filled in automatically from the issuer</td></tr>
+<tr><td>Prefix code</td><td>Default value</td></tr>
+<tr><td>Card name</td><td>Clean water subsidy</td></tr>
+<tr><td>Card type</td><td>Health</td></tr>
+<tr><td>Status</td><td>Published</td></tr>
+<tr><td>Description and terms</td><td>Short text for recipients</td></tr>
+<tr><td>Card period</td><td>Start and end date</td></tr>
+<tr><td>Start number and end number</td><td>0 and 100</td></tr>
+<tr><td>Face value</td><td>100,000</td></tr>
+<tr><td>Budget and distribution quantity</td><td>Set per program</td></tr>
+<tr><td>Card image</td><td>Uploaded file</td></tr></table>
+<h4>5. Create a subsidy card program</h4>
+<ol><li>Open <b>CSR Aid</b> and select the subsidy card aid program submenu.</li><li>Select <b>+ Add</b>.</li><li>Fill in the program name and period, organizer code and name, ID type (for example national ID), family card validation, status and the recipient list as an Excel file. Then choose the matching subsidy card.</li><li>The program appears in the program table. Open it to see the program details: card number, card name, balance period and card status.</li><li>Open <b>Recipients</b> and select <b>Detail</b> to see a recipient's profile, program and voucher status.</li><li>Select the card detail icon to see the card, the current balance and the transaction history.</li></ol>
+<table><tr><th>Transaction history</th><th>Example</th></tr>
+<tr><td>Transaction number</td><td>Generated reference</td></tr>
+<tr><td>Transaction name</td><td>Receive fund disbursement</td></tr>
+<tr><td>Date</td><td>Transaction date</td></tr>
+<tr><td>Amount</td><td>+100,000</td></tr>
+<tr><td>Status</td><td>Success</td></tr></table>`,
+uat:`<h3>User acceptance test: mobile business app</h3>
+<p>Acceptance test document for two new features in a mobile app. Company names, product names and signatories are replaced with generic terms.</p>
+<div class="glance"><div><b>Deliverable</b><span>User acceptance test (UAT) document</span></div><div><b>Covers</b><span>Test setup, modules under test, step-by-step test cases</span></div><div><b>Sign-off</b><span>Approval from both the vendor and the client</span></div></div>
+<h4>Document structure</h4>
+<table><tr><th>Section</th><th>Purpose</th></tr>
+<tr><td>A. Application acceptance test</td><td>States that the tests check the app works correctly and meets the client's criteria. Tests are run per specification or module</td></tr>
+<tr><td>B. Configuration</td><td>Tests run on a smartphone connected to the internet</td></tr>
+<tr><td>C. Specification and modules</td><td>Confirms each module matches the requirement and works well enough to be released to the server environment</td></tr>
+<tr><td>D. Test procedure and results</td><td>One block per test case, with approval boxes for vendor and client</td></tr></table>
+<h4>Modules under test</h4>
+<ol><li>Rewards menu</li><li>Pop-up for users whose average transaction value is below the minimum threshold</li></ol>
+<h4>Test case format</h4>
+<p>Every test case uses the same blocks, so testers and approvers read them the same way.</p>
+<ul><li><b>Preparation</b>: what must be true before the test starts</li><li><b>Test procedure</b>: numbered steps, with the expected screen in the last step</li><li><b>Pass and fail criteria</b>: one clear sentence for each outcome</li><li><b>Result</b>: pass or fail box</li><li><b>Notes</b>: free text for the tester</li></ul>
+<h4>UAT-01: Rewards menu</h4>
+<table><tr><th>Block</th><th>Content</th></tr>
+<tr><td>Preparation</td><td>The user is logged in to the mobile app</td></tr>
+<tr><td>Procedure</td><td>1. On the home page, tap the rewards icon.<br>2. On the rewards landing page, tap the financing card.<br>3. The financing terms page opens.<br>4. The rewards menu screen is displayed.</td></tr>
+<tr><td>Pass</td><td>The rewards menu screen has been built</td></tr>
+<tr><td>Fail</td><td>The rewards menu screen has not been built</td></tr></table>
+<h4>UAT-02: Pop-up for users below the threshold</h4>
+<table><tr><th>Block</th><th>Content</th></tr>
+<tr><td>Preparation</td><td>The user is logged in. The user's average transaction value is below the minimum threshold</td></tr>
+<tr><td>Procedure</td><td>1. Tap the rewards icon.<br>2. Tap the financing card.<br>3. Tap the button that checks the available limit.<br>4. A pop-up says the requirement is not met because the average transaction value is too low.</td></tr>
+<tr><td>Pass</td><td>The pop-up for users below the threshold has been built</td></tr>
+<tr><td>Fail</td><td>The pop-up for users below the threshold has not been built</td></tr></table>
+<h4>Sign-off</h4>
+<p>The document ends with a signature block for the vendor and the client, such as the client's head of IT.</p>`,
+tsd:`<h3>Partner integration API: technical specification</h3>
+<p>Technical specification document (TSD) for an API that lets an e-commerce partner read investment data and send orders and registrations. Company names, hosts, credentials, links and personal data are removed.</p>
+<div class="glance"><div><b>Deliverable</b><span>Technical specification document, v0.3</span></div><div><b>Covers</b><span>Encryption flow, data model, 11 endpoints, error handling</span></div><div><b>Maintained</b><span>4 revisions, reviewed and approved by engineering, data and product</span></div></div>
+<h4>Overview</h4>
+<p>The API lets a third-party partner read mutual fund data and send orders and registrations to the investment platform. A new Go service is the next version of an existing Node.js API. Today only the portfolio endpoint runs on the new service. The Node.js API will be replaced once every endpoint passes acceptance tests. All requests must use HTTPS.</p>
+<table><tr><th>Component</th><th>Technology</th></tr>
+<tr><td>New service</td><td>Go 1.17</td></tr>
+<tr><td>Existing partner API</td><td>Node.js 16</td></tr>
+<tr><td>Messaging</td><td>Kafka</td></tr>
+<tr><td>Cache and mode flag</td><td>Redis</td></tr></table>
+<h4>Encryption</h4>
+<p>Both sides use RSA. The sender encrypts data with the receiver's public key, and the receiver decrypts it with its own private key.</p>
+<ul><li>The platform encrypts every response with the partner's public key.</li><li>The platform decrypts every request body with its own private key.</li><li>An encrypted message always has two fields: <b>content</b> holds the encrypted request or response body, and <b>key</b> holds the key needed to decrypt it.</li></ul>
+<pre>{
+  "content": "&lt;encrypted body&gt;",
+  "key": "&lt;encrypted key&gt;"
+}</pre>
+<h4>Request flow with encryption on or off</h4>
+<pre>Partner request ─▶ Check encryption mode (Redis)
+  ├─ on:  decrypt ─▶ service ─▶ database ─▶ encrypt ─▶ response
+  │        └─ decryption fails ─▶ error response
+  └─ off: service ─▶ database ─▶ response</pre>
+<ol><li>The partner sends a request.</li><li>The service checks the encryption mode in Redis.</li><li>If encryption is on, the body is decrypted. When decryption succeeds, the service processes it against the partner database, then encrypts the response.</li><li>If encryption is off, the service processes the request directly and responds.</li></ol>
+<h4>Data model</h4>
+<table><tr><th>Table</th><th>Purpose</th></tr>
+<tr><td>client</td><td>Client data and the customer code issued for the partner</td></tr>
+<tr><td>client_approval</td><td>Approval status of each client</td></tr>
+<tr><td>client_portfolio</td><td>Portfolio per product and client: units, average NAV, status</td></tr>
+<tr><td>client_va_update</td><td>Virtual account update requests and their status</td></tr>
+<tr><td>product, product_aum, product_nav</td><td>Product profile, assets under management and NAV history</td></tr>
+<tr><td>bank, country</td><td>Reference data</td></tr></table>
+<p>The document also holds an entity relationship diagram and a column-level description for every table, and asks readers to consult the data team before changing any table.</p>
+<h4>Endpoints</h4>
+<table><tr><th>Area</th><th>Method</th><th>Purpose</th></tr>
+<tr><td>Portfolio</td><td>GET</td><td>Get a client's portfolio</td></tr>
+<tr><td>Order</td><td>POST</td><td>Get the status of one order</td></tr>
+<tr><td>Order</td><td>POST</td><td>Submit a batch of orders by file URL</td></tr>
+<tr><td>Order</td><td>POST</td><td>Get the status of a batch</td></tr>
+<tr><td>Virtual account</td><td>POST</td><td>Update a client's virtual account number</td></tr>
+<tr><td>Virtual account</td><td>GET</td><td>Check the status of a virtual account update</td></tr>
+<tr><td>Product</td><td>GET</td><td>Get a product profile with returns, NAV and AUM history</td></tr>
+<tr><td>Registration</td><td>POST</td><td>Register a new client</td></tr>
+<tr><td>Registration</td><td>POST</td><td>Get registration status, including rejected cases</td></tr>
+<tr><td>Identity</td><td>POST</td><td>Save an encrypted identity image</td></tr>
+<tr><td>Identity</td><td>POST</td><td>Save an encrypted signature image</td></tr></table>
+<h4>Example endpoint: order status</h4>
+<table><tr><th>Item</th><th>Value</th></tr>
+<tr><td>Method and path</td><td>POST /channels/{partner}/order/status</td></tr>
+<tr><td>Authentication</td><td>API key in the request header</td></tr>
+<tr><td>Request body</td><td>JSON</td></tr>
+<tr><td>Response body</td><td>JSON</td></tr></table>
+<table><tr><th>Request key</th><th>Type</th><th>Required</th><th>Description</th></tr>
+<tr><td>partner_order_id</td><td>string</td><td>Yes</td><td>The partner's order ID</td></tr></table>
+<table><tr><th>Response key</th><th>Type</th><th>Description</th></tr>
+<tr><td>partner_order_id</td><td>string</td><td>The partner's order ID</td></tr>
+<tr><td>order_id</td><td>string</td><td>The platform's order ID</td></tr>
+<tr><td>status</td><td>string</td><td>Transaction status</td></tr>
+<tr><td>real_amount</td><td>int</td><td>Amount of the order</td></tr>
+<tr><td>unit</td><td>int</td><td>Units bought</td></tr>
+<tr><td>confirmation_letter</td><td>string</td><td>Confirmation letter once the transaction is done</td></tr></table>
+<pre>{
+  "code": 200,
+  "data": [{
+    "partner_order_id": "ORDER-0001",
+    "order_id": "ORD-0001",
+    "status": "processed",
+    "real_amount": 100000,
+    "unit": 100,
+    "confirmation_letter": null
+  }]
+}</pre>
+<h4>Error handling</h4>
+<p>Errors follow the HTTP status code standard: 3xx for redirection, 4xx for client errors and 5xx for server errors.</p>
+<table><tr><th>HTTP status</th><th>Error code</th><th>Meaning</th></tr>
+<tr><td>400</td><td>bad request</td><td>The request has an error</td></tr>
+<tr><td>404</td><td>not found</td><td>The record does not exist</td></tr>
+<tr><td>422</td><td>unprocessable content</td><td>Something is wrong with the request content</td></tr></table>
+<table><tr><th>Endpoint</th><th>Status</th><th>Message</th></tr>
+<tr><td>Batch order</td><td>400</td><td>Request body is empty, or the file URL format is invalid</td></tr>
+<tr><td>Batch status</td><td>400, 404</td><td>Batch number is required, or the batch is not found</td></tr>
+<tr><td>Virtual account update</td><td>400</td><td>Virtual account number is empty</td></tr>
+<tr><td>Registration</td><td>400, 422</td><td>Registration failed, or the email is already registered</td></tr>
+<tr><td>Registration status</td><td>400, 404</td><td>Client data could not be read, or the partner user is not found</td></tr>
+<tr><td>Signature</td><td>422</td><td>Empty request body, or the image type does not match</td></tr></table>
+<p>Validation errors share one format: an <b>errors</b> object keyed by field name, each with its location, message, parameter and submitted value.</p>
+<h4>Revision history</h4>
+<table><tr><th>Version</th><th>Changes</th></tr>
+<tr><td>0.0</td><td>First draft</td></tr>
+<tr><td>0.1</td><td>Added the general error section, an error table for every endpoint, the encryption process and key-value header tables. Clarified the customer ID definition</td></tr>
+<tr><td>0.2</td><td>Added the data processing flow, the encryption on and off description and the database relations</td></tr>
+<tr><td>0.3</td><td>Changed HTTP wording to HTTPS, refined the customer ID definition, added Node.js versions and linked the API collections in the overview</td></tr></table>`,
 spec:`<h3>From business need to specification</h3><h4>BRD: business requirement</h4><p>Partners need to confirm payment status without contacting support.</p><h4>FSD: functional requirements</h4><table><tr><th>ID</th><th>Requirement</th><th>Acceptance criteria</th></tr><tr><td>FR-01</td><td>The system sends a status update to the partner callback URL.</td><td>Update is sent within 1 minute of a status change.</td></tr><tr><td>FR-02</td><td>The system retries a failed callback.</td><td>Up to 3 retries with increasing delay.</td></tr></table><h4>TSD: technical notes</h4><pre>Partner ◀── Callback Service ◀── Payment Service
                  │
-                 └──▶ Retry Queue</pre><p>Each requirement links to a UML sequence diagram and a test scenario, so the team can trace it from need to test.</p>`
+                 └──▶ Retry Queue</pre><p>Each requirement links to a UML sequence diagram and a test scenario, so the team can trace it from need to test.</p>
+<h3>TSD: Product catalog service</h3>
+<p>Excerpt from a technical specification I wrote for a service that serves investment product data to several channels. Names, hosts, links and sample data are generalized.</p>
+<h4>Overview</h4>
+<p>The service centralizes product data, so every channel reads from one source and stays in sync.</p>
+<ul><li>Go, Kafka, gRPC, Elasticsearch, Redis</li><li>Run modes: HTTP API, gRPC server, sync consumer, scheduled price-alert job</li></ul>
+<h4>Flow</h4>
+<pre>Client (login or guest) ──▶ Product service ──▶ Cache / Search index
+Database ──▶ Change stream ──▶ Kafka ──▶ Sync consumer ──▶ Search index</pre>
+<p>A logged-in client gets a token from the internal API. A guest uses an API key only. Changes in the database are streamed through Kafka, so the search index follows the source data.</p>
+<h4>Example response</h4>
+<pre>{
+  "code": 2200,
+  "message": "Success",
+  "data": [{
+    "name": "Sample Equity Fund",
+    "code": "FUND-001",
+    "category": "mf",
+    "details": {
+      "type": "Equity",
+      "currency": "IDR",
+      "return_one_year": 5.2,
+      "nav": 1250.4,
+      "status": 1,
+      "is_buyable": 1
+    }
+  }]
+}</pre>`
 };
 function open(c){dlg.querySelector('.db').innerHTML=docs[c.dataset.doc];dlg.showModal();dlg.scrollTop=0}
 document.querySelectorAll('[data-doc]').forEach(function(c){
@@ -237,31 +608,6 @@ c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.prev
 });
 dlg.querySelector('button').addEventListener('click',function(){dlg.close()});
 dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
-})();
-(function(){
-var a=document.getElementById('cvdl'),v=document.getElementById('cvview'),dl=null,U='/_blob/29ddd6e7debb091e21af0e1013c3779c',box=document.getElementById('cvp'),cvd=document.getElementById('cv'),loaded=false;
-function openCv(){
-cvd.showModal();cvd.scrollTop=0;
-if(loaded)return;
-loaded=true;
-box.innerHTML='<p>Loading CV…</p>';
-function fail(){loaded=false;box.innerHTML='<p>The CV could not be loaded here. <a href="'+U+'" target="_blank" rel="noopener">Open the PDF in a new tab</a>.</p>'}
-if(!window.pdfjsLib){fail();return}
-pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-fetch(U).then(function(r){return r.arrayBuffer()}).then(function(b){return pdfjsLib.getDocument({data:b}).promise}).then(async function(pdf){
-box.innerHTML='';
-for(var i=1;i<=pdf.numPages;i++){var pg=await pdf.getPage(i);var vp=pg.getViewport({scale:1.6});var c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;box.appendChild(c);await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}
-}).catch(fail);
-}
-if(cvd){cvd.querySelector('button').addEventListener('click',function(){cvd.close()});cvd.addEventListener('click',function(e){if(e.target===cvd)cvd.close()})}
-if(v)v.addEventListener('click',function(e){e.preventDefault();openCv()});
-if(!a||!window.claude||!claude.use){if(a)a.addEventListener('click',function(e){e.preventDefault();openCv()});return}
-claude.use('downloads').then(function(x){dl=x}).catch(function(){});
-a.addEventListener('click',function(e){
-e.preventDefault();
-if(!dl){openCv();return}
-fetch(U).then(function(r){return r.arrayBuffer()}).then(function(b){return dl.save({filename:'Liza_Apriliyani_CV.pdf',data:new Uint8Array(b)})}).catch(function(err){if(!err||err.code!=='declined')openCv()});
-});
 })();
 </script>
 </body>
