@@ -146,10 +146,10 @@ Redis ─▶ Socket service ─▶ Client</div><h3>Architecture</h3><p>Real-time
 2. Open the financing card
 Result: PASS / FAIL
 Notes: ______</div><h3>UAT documents</h3><p>User acceptance test plans with step-by-step test cases, pass and fail criteria, and sign-off.</p><span class="pill">UAT</span></article>
-<article class="card" data-doc="spec" tabindex="0" role="button"><div class="pv" style="background:var(--p1)">BRD → FSD → TSD
-Use case · Sequence
-Class diagram (UML)
-Test scenarios</div><h3>BRD, FSD &amp; TSD</h3><p>Business requirements translated into specs and UML diagrams for the dev team.</p><span class="pill">Specifications</span></article>
+<article class="card" data-doc="spec" tabindex="0" role="button"><div class="pv" style="background:var(--p1)">FSD v0.2
+Use case model
+Activity · Sequence
+User interface</div><h3>Functional specification</h3><p>An FSD for a payment gateway merchant portal: actors, use cases, activity and sequence diagrams, and screens.</p><span class="pill">FSD</span></article>
 <article class="card" data-doc="tsd" tabindex="0" role="button"><div class="pv" style="background:var(--p2)">TSD v0.3
 1. Overview
 2. Encryption flow
@@ -570,36 +570,85 @@ tsd:`<h3>Partner integration API: technical specification</h3>
 <tr><td>0.1</td><td>Added the general error section, an error table for every endpoint, the encryption process and key-value header tables. Clarified the customer ID definition</td></tr>
 <tr><td>0.2</td><td>Added the data processing flow, the encryption on and off description and the database relations</td></tr>
 <tr><td>0.3</td><td>Changed HTTP wording to HTTPS, refined the customer ID definition, added Node.js versions and linked the API collections in the overview</td></tr></table>`,
-spec:`<h3>From business need to specification</h3><h4>BRD: business requirement</h4><p>Partners need to confirm payment status without contacting support.</p><h4>FSD: functional requirements</h4><table><tr><th>ID</th><th>Requirement</th><th>Acceptance criteria</th></tr><tr><td>FR-01</td><td>The system sends a status update to the partner callback URL.</td><td>Update is sent within 1 minute of a status change.</td></tr><tr><td>FR-02</td><td>The system retries a failed callback.</td><td>Up to 3 retries with increasing delay.</td></tr></table><h4>TSD: technical notes</h4><pre>Partner ◀── Callback Service ◀── Payment Service
-                 │
-                 └──▶ Retry Queue</pre><p>Each requirement links to a UML sequence diagram and a test scenario, so the team can trace it from need to test.</p>
-<h3>TSD: Product catalog service</h3>
-<p>Excerpt from a technical specification I wrote for a service that serves investment product data to several channels. Names, hosts, links and sample data are generalized.</p>
+spec:`<h3>Functional specification: Merchant web portal</h3>
+<p>Excerpt from a functional specification document (FSD) I wrote for a payment gateway's merchant web application. Names, hosts, links and contact data are generalized, and the text is translated to English.</p>
 <h4>Overview</h4>
-<p>The service centralizes product data, so every channel reads from one source and stays in sync.</p>
-<ul><li>Go, Kafka, gRPC, Elasticsearch, Redis</li><li>Run modes: HTTP API, gRPC server, sync consumer, scheduled price-alert job</li></ul>
-<h4>Flow</h4>
-<pre>Client (login or guest) ──▶ Product service ──▶ Cache / Search index
-Database ──▶ Change stream ──▶ Kafka ──▶ Sync consumer ──▶ Search index</pre>
-<p>A logged-in client gets a token from the internal API. A guest uses an API key only. Changes in the database are streamed through Kafka, so the search index follows the source data.</p>
-<h4>Example response</h4>
-<pre>{
-  "code": 2200,
-  "message": "Success",
-  "data": [{
-    "name": "Sample Equity Fund",
-    "code": "FUND-001",
-    "category": "mf",
-    "details": {
-      "type": "Equity",
-      "currency": "IDR",
-      "return_one_year": 5.2,
-      "nav": 1250.4,
-      "status": 1,
-      "is_buyable": 1
-    }
-  }]
-}</pre>`
+<p>The portal lets a merchant manage customer payments and billing. It offers several payment channels and a settlement process. The document covers these features:</p>
+<ul><li>Registration, login and on-boarding</li><li>Dashboard with a month-to-date summary</li><li>Transactions: list, settlement, withdrawal and journal</li><li>Withdrawal requests and payment links</li><li>Account and settings: profile, IP whitelist, users, security keys and notification URL</li></ul>
+<h4>Actors</h4>
+<table><tr><th>Actor</th><th>Description</th></tr>
+<tr><td>User</td><td>Uses the merchant portal and is the admin of the registered merchant. Can add other users to the same merchant</td></tr>
+<tr><td>Admin</td><td>Manages the platform, including approval of merchant on-boarding</td></tr>
+<tr><td>Customer</td><td>A customer of the merchant</td></tr></table>
+<h4>Use cases</h4>
+<table><tr><th>No.</th><th>Use case</th><th>Purpose</th></tr>
+<tr><td>1</td><td>Registration</td><td>Create a user account that can register a merchant or other users</td></tr>
+<tr><td>2</td><td>Login</td><td>Sign in to the portal</td></tr>
+<tr><td>3</td><td>On-boarding</td><td>Register a merchant for a user who has none yet</td></tr>
+<tr><td>4</td><td>Dashboard</td><td>Show a summary of the merchant's transactions</td></tr>
+<tr><td>5</td><td>Transactions</td><td>Show the transaction list, settlement, withdrawal and journal</td></tr>
+<tr><td>6</td><td>Withdrawal system</td><td>Show the merchant's balance and bank account, and request a withdrawal</td></tr>
+<tr><td>7</td><td>Payment link</td><td>Create a link that a customer uses to pay</td></tr>
+<tr><td>8</td><td>Account</td><td>Manage the profile and other users</td></tr>
+<tr><td>9</td><td>Settings</td><td>Manage notifications, merchant data and related options</td></tr></table>
+<h3>Use case: Registration</h3>
+<table><tr><th>Item</th><th>Value</th></tr>
+<tr><td>Actors</td><td>User</td></tr>
+<tr><td>Purpose</td><td>Register for the merchant portal</td></tr>
+<tr><td>Description</td><td>A user must register before using the portal's menus and features</td></tr></table>
+<h4>Typical course of events</h4>
+<table><tr><th>Step</th><th>Actor action</th><th>System response</th></tr>
+<tr><td>1</td><td>User opens the merchant portal</td><td></td></tr>
+<tr><td>2</td><td></td><td>Shows the login page</td></tr>
+<tr><td>3</td><td>User taps "Register Now"</td><td></td></tr>
+<tr><td>4</td><td></td><td>Shows the registration page</td></tr>
+<tr><td>5</td><td>User fills in business brand, full name, email, telephone, password and password confirmation. Website and Instagram are optional</td><td></td></tr>
+<tr><td>6</td><td>User taps "Sign Up"</td><td></td></tr>
+<tr><td>7</td><td></td><td>Shows a pop-up that registration succeeded and that the user must activate the account through the email that was sent</td></tr></table>
+<h4>Alternative course</h4>
+<p>Step 7: if the password does not meet the minimum length, the system shows an error and the user repeats step 5.</p>
+<h4>Activity flow</h4>
+<pre>User:   Open portal ──▶ Open registration page ──▶ Fill in data ──▶ Submit
+System: Validate the data (optional fields excluded)
+        ├─ not valid ──▶ back to "Fill in data"
+        └─ valid ─────▶ Save registration data</pre>
+<p>Each use case in the full document also has a system sequence diagram and annotated screens of the user interface.</p>
+<h3>Use case: Payment link</h3>
+<table><tr><th>Item</th><th>Value</th></tr>
+<tr><td>Actors</td><td>User</td></tr>
+<tr><td>Purpose</td><td>Create a payment link</td></tr>
+<tr><td>Description</td><td>A user creates a link that a customer opens to pay. The list shows the creation date, the order ID and the payment URL</td></tr></table>
+<h4>Typical course of events</h4>
+<table><tr><th>Step</th><th>Actor action</th><th>System response</th></tr>
+<tr><td>1</td><td>User is logged in</td><td></td></tr>
+<tr><td>2</td><td></td><td>Shows the dashboard</td></tr>
+<tr><td>3</td><td>User opens the payment link menu</td><td></td></tr>
+<tr><td>4</td><td></td><td>Shows the list of payment links</td></tr>
+<tr><td>5</td><td>User taps the create button</td><td></td></tr>
+<tr><td>6</td><td></td><td>Shows the "Create Payment Link" page</td></tr>
+<tr><td>7</td><td>User fills in the form and taps "Create"</td><td></td></tr>
+<tr><td>8</td><td></td><td>Creates the payment link</td></tr></table>
+<h4>Form fields</h4>
+<table><tr><th>Field</th><th>Notes</th></tr>
+<tr><td>Merchant code</td><td>Filled in by the system</td></tr>
+<tr><td>Type</td><td>Max usage, open amount or fixed amount</td></tr>
+<tr><td>Expiry</td><td>Date after which the link stops working</td></tr>
+<tr><td>Currency</td><td>Currency of the payment</td></tr>
+<tr><td>Max usage</td><td>How many times the link can be used</td></tr>
+<tr><td>Product details</td><td>Item name, description and quantity</td></tr></table>
+<h4>Alternative course</h4>
+<p>Step 7: to add another product, the user taps "Add Product" on the create page.</p>
+<h3>Use case: Withdrawal list</h3>
+<p>Shows each withdrawal in full: date, receipt number, bank account, bank date, amount and status. The user can filter the list by date and status.</p>
+<table><tr><th>Status</th><th>Meaning</th></tr>
+<tr><td>Pending</td><td>The withdrawal is delayed and not finished yet</td></tr>
+<tr><td>Success</td><td>The withdrawal was sent successfully</td></tr>
+<tr><td>Failed</td><td>The withdrawal could not be sent</td></tr></table>
+<h4>Revision history</h4>
+<table><tr><th>Version</th><th>Changes</th></tr>
+<tr><td>0.0</td><td>First draft</td></tr>
+<tr><td>0.1</td><td>Aligned with the business requirements</td></tr>
+<tr><td>0.2</td><td>Updated the header and footer</td></tr></table>`
 };
 function open(c){dlg.querySelector('.db').innerHTML=docs[c.dataset.doc];dlg.showModal();dlg.scrollTop=0}
 document.querySelectorAll('[data-doc]').forEach(function(c){
