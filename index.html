@@ -95,9 +95,9 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </head>
 <body>
 <div id="dot"></div>
-<dialog id="doc" aria-label="Sample document"><div class="dh"><span>Sample document. Content is generalized.</span><button type="button">Close</button></div><div class="db"></div></dialog>
+<dialog id="doc" aria-label="Sample document"><div class="dh"><span>Sample document. Illustrative content, not from a real system.</span><button type="button">Close</button></div><div class="db"></div></dialog>
 <dialog id="cv" aria-label="Curriculum vitae"><div class="dh"><span>Liza Apriliyani, CV</span><button type="button">Close</button></div><div class="cvp" id="cvp"></div></dialog>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
 <header>
 <a class="name" href="#top">Liza Apriliyani</a>
 <nav aria-label="Main"><a href="#work">work</a><a href="#qa">qa &amp; compliance</a><a href="#about">about</a><a href="#contact">contact</a></nav>
@@ -108,7 +108,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <div>
 <h1 class="script">hi! i’m Liza</h1>
 <p>I’m a <b>technical writer</b> who turns complex systems, APIs and audit requirements into documentation people can actually use, with 5 years in fintech and investment.</p>
-<div class="btns"><a class="btn" id="cvview" href="/_blob/29ddd6e7debb091e21af0e1013c3779c" target="_blank" rel="noopener">View CV</a><a class="btn alt" id="cvdl" href="/_blob/29ddd6e7debb091e21af0e1013c3779c" target="_blank" rel="noopener">Download CV</a></div>
+<div class="btns"><a class="btn" href="https://drive.google.com/file/d/1HML8AQ01Xh1YzIlzviHFdrS53FwSvoaF/view?usp=sharing" target="_blank" rel="noopener">View CV</a><a class="btn alt" href="https://drive.google.com/uc?export=download&amp;id=1HML8AQ01Xh1YzIlzviHFdrS53FwSvoaF" target="_blank" rel="noopener">Download CV</a></div>
 </div>
 <svg class="doodle" viewBox="0 0 200 220" aria-hidden="true"><path d="M60 30c18-22 70-18 84 8 20-6 38 14 30 34 14 16 4 40-14 44 4 24-16 46-42 40-12 14-44 12-52-8-22 0-34-26-18-42-10-20 2-40 22-42-2-14 2-26 10-34z"/><path d="M78 98q8 8 16 0M118 98q8 8 16 0"/><circle cx="106" cy="112" r="2"/><path d="M60 150l-24 20M150 148l22 18"/></svg>
 </section>
@@ -122,11 +122,11 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   "currency": "IDR"
 }
 → 201 Created</div><h3>API Docs</h3><p>Endpoint references and integration guides for partner developers at Qoin.</p><span class="pill">API Documentation</span></article>
-<article class="card" data-doc="iso" tabindex="0" role="button"><div class="pv" style="background:var(--p3)">Change log
-CM-001  Application  Normal
-CM-002  Application  Emergency
-CM-003  Document     Routine
-Status: Done</div><h3>Change management log</h3><p>A controlled log of application, infrastructure and document changes, with type, priority and status.</p><span class="pill">Change Management</span></article>
+<article class="card" data-doc="iso" tabindex="0" role="button"><div class="pv" style="background:var(--p3)">ISO/IEC 27001
+☑ Risk mitigation plan
+☑ Security incident report
+☑ Audit evidence
+☐ Internal review</div><h3>ISO 27001 compliance docs</h3><p>Risk plans, incident reports and audit evidence that supported Bareksa’s certification.</p><span class="pill">Compliance / Audit</span></article>
 <article class="card" data-doc="sys" tabindex="0" role="button"><div class="pv" style="background:var(--p2)">Service A ─▶ Gateway
 Gateway ─▶ Service B
 Service B ─▶ DB
@@ -221,90 +221,14 @@ Content-Type: application/json</pre><h4>Request body</h4><table><tr><th>Field</t
   "status": "PENDING",
   "payment_url": "https://pay.example.com/pay_8f3k2"
 }</pre><h4>Errors</h4><table><tr><th>Code</th><th>Error</th><th>What to do</th></tr><tr><td>400</td><td>invalid_request</td><td>Check required fields and the amount format.</td></tr><tr><td>401</td><td>unauthorized</td><td>Refresh the access token and retry.</td></tr><tr><td>409</td><td>duplicate_order</td><td>The order_id already exists. Use a new one.</td></tr></table>`,
-iso:`<h3>Change management log</h3>
-<p>Format and sample entries from a change management log. Names, systems, ticket numbers and technical details are replaced with generic examples.</p>
-<h4>Log fields</h4>
-<table><tr><th>Field</th><th>Purpose</th></tr>
-<tr><td>Reference</td><td>Unique change number</td></tr>
-<tr><td>Initiator</td><td>Who requests the change, and their department</td></tr>
-<tr><td>Request date</td><td>When the change was submitted</td></tr>
-<tr><td>Category</td><td>Application, Infrastructure or Document</td></tr>
-<tr><td>Reason</td><td>Why the change is needed and what it does</td></tr>
-<tr><td>Type</td><td>Routine, Normal or Emergency</td></tr>
-<tr><td>Priority</td><td>Critical, High, Medium or Low</td></tr>
-<tr><td>Execution date</td><td>When the change was carried out</td></tr>
-<tr><td>Status</td><td>Progress of the change, such as done</td></tr></table>
-<h4>Example entries</h4>
-<table><tr><th>Ref</th><th>Category</th><th>Reason</th><th>Type</th><th>Priority</th><th>Status</th></tr>
-<tr><td>CM-001</td><td>Application</td><td>Records created at product activation had no currency value, so data was incomplete. A default value is now set.</td><td>Normal</td><td>High</td><td>Done</td></tr>
-<tr><td>CM-002</td><td>Application</td><td>Payment proof upload failed for some new customers because an empty date field could not be decoded. The decoder now accepts empty values.</td><td>Normal</td><td>High</td><td>Done</td></tr>
-<tr><td>CM-003</td><td>Application</td><td>Several web apps run on a runtime version that no longer receives security fixes. They move to a supported version.</td><td>Normal</td><td>High</td><td>Done</td></tr>
-<tr><td>CM-004</td><td>Application</td><td>A scheduled job reconciles orders twice a day. A one-time run corrects data that had drifted.</td><td>Normal</td><td>High</td><td>Done</td></tr>
-<tr><td>CM-005</td><td>Application</td><td>SEO fixes on product pages: titles, heading order and structured data.</td><td>Normal</td><td>Low</td><td>Done</td></tr>
-<tr><td>CM-006</td><td>Application</td><td>Automatic retries are disabled in an HTTP client to prevent duplicate write operations.</td><td>Emergency</td><td>Low</td><td>Done</td></tr>
-<tr><td>CM-007</td><td>Application</td><td>A legacy page the app no longer uses is turned off to remove its security exposure.</td><td>Normal</td><td>High</td><td>Done</td></tr>
-<tr><td>CM-008</td><td>Application</td><td>Feature flags let API endpoints be switched on or off without a deployment. Endpoints stay on unless a flag is set to off.</td><td>Emergency</td><td>Low</td><td>Done</td></tr></table>
-<h4>Document control</h4>
-<ul><li>Document reference number and revision on every log</li><li>Controlled and uncontrolled copy marker</li><li>Prepared and signed off by the change manager</li></ul>`,
+iso:`<h3>Risk mitigation plan</h3><p>Excerpt from a risk register, mapped to ISO/IEC 27001 controls.</p><table><tr><th>ID</th><th>Risk</th><th>Impact</th><th>Control</th><th>Owner</th><th>Status</th></tr><tr><td>R-01</td><td>Unauthorized access to production database</td><td>High</td><td>Role-based access, quarterly access review</td><td>Engineering</td><td>Mitigated</td></tr><tr><td>R-02</td><td>Loss of backup data</td><td>High</td><td>Daily backup, monthly restore test</td><td>Infrastructure</td><td>In progress</td></tr><tr><td>R-03</td><td>Outdated documentation during audit</td><td>Medium</td><td>Document owner and review date on every SOP</td><td>Documentation</td><td>Mitigated</td></tr></table><h4>Security incident report: required fields</h4><ul><li>Incident ID, date and time detected</li><li>Reporter and affected system</li><li>Description and severity level</li><li>Immediate action taken</li><li>Root cause and corrective action</li><li>Evidence attached and sign-off</li></ul><h4>Audit evidence checklist</h4><ul><li>Policy and SOP versions with approval dates</li><li>Access review records</li><li>Incident reports and follow-up</li></ul>`,
 sys:`<h3>Service overview and SOP</h3><h4>Architecture</h4><pre>Client ──▶ API Gateway ──▶ Order Service ──▶ Database
                   │
-                  └──▶ Auth Service</pre><p>The gateway validates every request with the Auth Service before it reaches a business service.</p><h4>Database: orders</h4><table><tr><th>Column</th><th>Type</th><th>Notes</th></tr><tr><td>id</td><td>uuid</td><td>Primary key</td></tr><tr><td>status</td><td>varchar</td><td>PENDING, PAID, FAILED</td></tr><tr><td>created_at</td><td>timestamp</td><td>UTC</td></tr></table><h4>SOP: restart a failed service</h4><ol><li>Check the service health page and confirm the failure.</li><li>Notify the on-call channel with the service name.</li><li>Restart the service and wait for the health check to pass.</li><li>Record the time, cause and action in the incident log.</li></ol>
-<h3>SOP: Controlling manual database intervention</h3>
-<p>Summary of a procedure I documented to control changes to production data. Names, systems and internal details are left out.</p>
-<h4>Purpose and scope</h4>
-<ul><li>Every manual change to production data is controlled, approved and documented.</li><li>An audit trail exists for compliance and incident investigation.</li><li>Covers update, insert, delete and correction of data on all production databases, relational and non-relational.</li></ul>
-<h4>Two intervention categories</h4>
-<table><tr><th></th><th>BAU (routine)</th><th>Non-BAU (critical)</th></tr>
-<tr><td>Flow</td><td>Already reviewed and approved before</td><td>New, or never reviewed</td></tr>
-<tr><td>Risk</td><td>Low, no critical data affected</td><td>High, or touches customer or financial data</td></tr>
-<tr><td>Process</td><td>Asynchronous, approval in the ticket</td><td>Synchronous, real-time meeting required</td></tr>
-<tr><td>Approval</td><td>CPO/CTO</td><td>CPO/CTO, plus a Director for financial data</td></tr></table>
-<p>When unsure, the change is treated as Non-BAU.</p>
-<h4>Roles</h4>
-<table><tr><th>Role</th><th>Responsibility</th></tr>
-<tr><td>Product Manager</td><td>Raises the need, explains urgency and impact, verifies the business result</td></tr>
-<tr><td>Engineering Lead</td><td>Reviews technically, assesses risk, recommends the category</td></tr>
-<tr><td>CPO / CTO</td><td>Final approval for every change</td></tr>
-<tr><td>Director</td><td>Required approval for changes to customer balances, assets or transactions</td></tr>
-<tr><td>DBA</td><td>Only role allowed to execute. Prepares backup and rollback, keeps the log</td></tr>
-<tr><td>Compliance</td><td>Checks alignment with the SOP and ISO 27001, keeps audit documentation</td></tr></table>
-<h4>Change request: required content</h4>
-<ul><li>Change type and date</li><li>Description and scope</li><li>Impact and risk analysis</li><li>Implementation plan</li><li>Rollback plan</li><li>Schedule and responsible parties</li><li>Business justification and urgency</li></ul>
-<h4>Rollback procedure</h4>
-<ol><li>DBA prepares a valid backup before any execution. No backup, no execution.</li><li>DevOps monitors logs, sets the severity and reports the failure.</li><li>DevOps and Engineer restore code, configuration or data to the baseline.</li><li>QA or Engineer verifies normal function and records it in the change request.</li><li>Every rollback is reported to the CPO/CTO.</li></ol>
-<h4>Key controls</h4>
-<ul><li>No change without a valid change request and written approval.</li><li>Only the DBA touches the production database.</li><li>Every step is recorded in the ticket as audit evidence.</li></ul>`,
+                  └──▶ Auth Service</pre><p>The gateway validates every request with the Auth Service before it reaches a business service.</p><h4>Database: orders</h4><table><tr><th>Column</th><th>Type</th><th>Notes</th></tr><tr><td>id</td><td>uuid</td><td>Primary key</td></tr><tr><td>status</td><td>varchar</td><td>PENDING, PAID, FAILED</td></tr><tr><td>created_at</td><td>timestamp</td><td>UTC</td></tr></table><h4>SOP: restart a failed service</h4><ol><li>Check the service health page and confirm the failure.</li><li>Notify the on-call channel with the service name.</li><li>Restart the service and wait for the health check to pass.</li><li>Record the time, cause and action in the incident log.</li></ol>`,
 man:`<h3>Track a shipment</h3><p>Use this page to see where a shipment is and what happens next.</p><ol><li>Open <b>Shipments</b> from the left menu.</li><li>Type the tracking number in the search box and press Enter.</li><li>Select the shipment to open its status timeline.</li><li>To report a problem, select <b>Report issue</b> and choose a reason.</li></ol><h4>UAT scenarios</h4><table><tr><th>ID</th><th>Scenario</th><th>Expected result</th><th>Result</th></tr><tr><td>UAT-01</td><td>Search with a valid tracking number</td><td>Shipment details appear</td><td>Pass</td></tr><tr><td>UAT-02</td><td>Search with an unknown number</td><td>“Shipment not found” message</td><td>Pass</td></tr><tr><td>UAT-03</td><td>Report an issue without a reason</td><td>Form blocks submission</td><td>Fail, fix in progress</td></tr></table>`,
 spec:`<h3>From business need to specification</h3><h4>BRD: business requirement</h4><p>Partners need to confirm payment status without contacting support.</p><h4>FSD: functional requirements</h4><table><tr><th>ID</th><th>Requirement</th><th>Acceptance criteria</th></tr><tr><td>FR-01</td><td>The system sends a status update to the partner callback URL.</td><td>Update is sent within 1 minute of a status change.</td></tr><tr><td>FR-02</td><td>The system retries a failed callback.</td><td>Up to 3 retries with increasing delay.</td></tr></table><h4>TSD: technical notes</h4><pre>Partner ◀── Callback Service ◀── Payment Service
                  │
-                 └──▶ Retry Queue</pre><p>Each requirement links to a UML sequence diagram and a test scenario, so the team can trace it from need to test.</p>
-<h3>TSD: Product catalog service</h3>
-<p>Excerpt from a technical specification I wrote for a service that serves investment product data to several channels. Names, hosts, links and sample data are generalized.</p>
-<h4>Overview</h4>
-<p>The service centralizes product data, so every channel reads from one source and stays in sync.</p>
-<ul><li>Go, Kafka, gRPC, Elasticsearch, Redis</li><li>Run modes: HTTP API, gRPC server, sync consumer, scheduled price-alert job</li></ul>
-<h4>Flow</h4>
-<pre>Client (login or guest) ──▶ Product service ──▶ Cache / Search index
-Database ──▶ Change stream ──▶ Kafka ──▶ Sync consumer ──▶ Search index</pre>
-<p>A logged-in client gets a token from the internal API. A guest uses an API key only. Changes in the database are streamed through Kafka, so the search index follows the source data.</p>
-<h4>Example response</h4>
-<pre>{
-  "code": 2200,
-  "message": "Success",
-  "data": [{
-    "name": "Sample Equity Fund",
-    "code": "FUND-001",
-    "category": "mf",
-    "details": {
-      "type": "Equity",
-      "currency": "IDR",
-      "return_one_year": 5.2,
-      "nav": 1250.4,
-      "status": 1,
-      "is_buyable": 1
-    }
-  }]
-}</pre>`
+                 └──▶ Retry Queue</pre><p>Each requirement links to a UML sequence diagram and a test scenario, so the team can trace it from need to test.</p>`
 };
 function open(c){dlg.querySelector('.db').innerHTML=docs[c.dataset.doc];dlg.showModal();dlg.scrollTop=0}
 document.querySelectorAll('[data-doc]').forEach(function(c){
